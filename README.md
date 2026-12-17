@@ -1,4 +1,4 @@
-# Pico Ink Dashboard
+# Pico Ink AI Dashboard
 
 A Wi-Fi desk display for Codex and Claude Code. The Windows tray app sends allowance readings every 30 seconds. The Pico keeps time, draws the reset countdowns, and switches to a weather clock after 90 seconds without a PC update.
 
