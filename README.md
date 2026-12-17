@@ -50,6 +50,12 @@ The installer keeps an existing key or creates a random 32-byte key. Use that sa
 
 Eligible sessions report limits after the first response. A missing window shows a waiting message. The bridge stores usage percentages, reset times and a timestamp locally. Readings older than two minutes show STALE. The Claude integration was tested with sample data. Live account verification is pending.
 
+## On the desk
+
+<img src="docs/display-on-desk.png" width="560" alt="Working e-ink dashboard in a black bezel lying flat on a desk, showing 21% remaining for five hours and 82% for the week">
+
+*The 2.9-inch display lying flat on the desk with the stand removed. The top row shows the date, current temperature, forecast high and local time.*
+
 ## Operation and troubleshooting
 
 - The Pico checks for minute changes locally, syncs time using NTP every six hours and fetches [Open-Meteo](https://open-meteo.com/) weather every 15 minutes. The header shows current temperature and today's maximum in Celsius.
