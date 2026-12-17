@@ -83,43 +83,19 @@ This view counts model responses with positive token totals and sums their repor
 
 [Gemini CLI hook reference](https://geminicli.com/docs/hooks/reference/)
 
+Gemini counts events from installation onward. Daily CSV files in %LOCALAPPDATA%\EinkDisplay\gemini contain timestamps and token totals. Check today's file after a session if the counters stay at zero. The Gemini hook was tested with sample events.
+
 ### Google Antigravity
 
-This view counts completed model invocations and tool uses locally each day. Google tracks account quotas separately. Antigravity CLI users can view those with [/usage](https://antigravity.google/docs/cli/commands/usage/).
+Select **Antigravity** in the tray to see the percentage remaining in each quota window. The left column shows Gemini models. The right column shows Claude and GPT models. Each column has a five-hour and a weekly bar.
 
-1. Install [Antigravity](https://antigravity.google/) and Node.js. Check that **node --version** works in a new terminal.
-2. After running Install.ps1, create ~/.gemini/config/hooks.json or merge the named pico-usage entry into the existing object. Replace USER with your Windows profile folder.
-3. Enable the hook in Antigravity if prompted and open a new session. Select **Antigravity** in the tray. A completed model invocation increments the first counter. Tool calls increment the second.
+1. Install and sign in to the [Antigravity desktop app](https://antigravity.google/). Keep it running on the same Windows PC as the tray app.
+2. Exit the tray app, run Install.ps1 and relaunch **Pico Usage**. Select **Antigravity**. Use **Refresh now** to request an immediate update.
+3. Compare the four readings with the Usage panel in Antigravity. A missing bucket shows dashes. If the app is closed or the quota service is unavailable, the dashboard displays a message.
 
-~~~json
-{
-  "pico-usage": {
-    "PostInvocation": [
-      {
-        "type": "command",
-        "command": "node \"C:/Users/USER/AppData/Local/EinkDisplay/AntigravityStatus.cjs\" model",
-        "timeout": 5
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"C:/Users/USER/AppData/Local/EinkDisplay/AntigravityStatus.cjs\" tool",
-            "timeout": 5
-          }
-        ]
-      }
-    ]
-  }
-}
-~~~
+The updater reads the local desktop quota summary every 30 seconds using an undocumented interface tested on Antigravity 2.41.2. Updates to Antigravity may change this interface. The loopback request uses the active daemon's session header in memory. Only display pixels and timing data go to the Pico.
 
-Both Google integrations count events from installation onward. Local daily CSV files in %LOCALAPPDATA%\EinkDisplay\gemini and %LOCALAPPDATA%\EinkDisplay\antigravity contain only timestamps and token counts or event types. Check today's file after a session if the display stays at zero. The hooks have been tested with sample events. Live session verification is pending.
-
-[Antigravity hook reference](https://antigravity.google/docs/hooks/)
+If upgrading from the activity counter, remove only the pico-usage entry from ~/.gemini/config/hooks.json. The quota view uses the desktop app directly.
 
 ### GitHub CLI and GitHub Copilot
 

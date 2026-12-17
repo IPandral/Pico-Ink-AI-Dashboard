@@ -32,7 +32,9 @@ function Get-CodexAllowance {
 }
 if ($Provider -in 'GitHub','Copilot') {
     . "$PSScriptRoot\GitHubUsage.ps1"
-} elseif ($Provider -in 'Gemini','Antigravity') {
+} elseif ($Provider -eq 'Antigravity') {
+    . "$PSScriptRoot\AntigravityUsage.ps1"
+} elseif ($Provider -eq 'Gemini') {
     . "$PSScriptRoot\GeminiUsage.ps1"
 } elseif ($Provider -eq 'Claude') {
     if ($ClaudeCache) { . "$PSScriptRoot\ClaudeAllowance.ps1" -CacheFile $ClaudeCache }
@@ -74,7 +76,9 @@ Write-Label ($now.ToString('ddd dd').ToUpper()) 123 0 13 $paper
 Write-Label ($now.ToString('h:mm tt')) 257 0 13 $paper
 if ($Provider -in 'GitHub','Copilot') {
     $data = Write-GitHubUsage
-} elseif ($Provider -in 'Gemini','Antigravity') {
+} elseif ($Provider -eq 'Antigravity') {
+    $data = Write-AntigravityUsage
+} elseif ($Provider -eq 'Gemini') {
     $data = Write-LocalUsage
 } else {
     $g.FillRectangle($ink,147,23,2,81)
@@ -133,7 +137,7 @@ if ($Provider -in 'GitHub','Copilot') {
 if ($Send) {
     $bmp.Save((Join-Path $PSScriptRoot 'dashboard.png'),[Drawing.Imaging.ImageFormat]::Png)
     $g.FillRectangle($ink,96,0,200,19)
-    for ($index=0; $index -lt 2; $index++) {
+    for ($index=0; $index -lt 2 -and $Provider -ne 'Antigravity'; $index++) {
         $window = @($data.primary,$data.secondary)[$index]
         if ($window.resetsAt) {
             $g.FillRectangle($paper,(3+148*$index),77,142,14)

@@ -2,16 +2,13 @@ function Write-LocalUsage {
     $folder = Join-Path $env:LOCALAPPDATA "EinkDisplay\$Provider"
     $log = Join-Path $folder ($now.ToString('yyyy-MM-dd') + '.csv')
     $calls = 0
-    $secondaryCount = 0L
+    $tokens = 0L
     $last = 0L
     if (Test-Path -LiteralPath $log) {
         foreach ($record in (Get-Content -LiteralPath $log)) {
-            if ($Provider -eq 'Antigravity' -and $record -match '^(\d{10}),(model|tool)$') {
-                if ($Matches[2] -eq 'model') { $calls++ } else { $secondaryCount++ }
-                $last = [math]::Max($last, [long]$Matches[1])
-            } elseif ($Provider -eq 'Gemini' -and $record -match '^(\d{10}),(\d{1,15})$') {
+            if ($record -match '^(\d{10}),(\d{1,15})$') {
                 $calls++
-                $secondaryCount += [long]$Matches[2]
+                $tokens += [long]$Matches[2]
                 $last = [math]::Max($last, [long]$Matches[1])
             }
         }
@@ -19,9 +16,9 @@ function Write-LocalUsage {
     $reset = ([datetimeoffset]$now.LocalDateTime.Date.AddDays(1)).ToUnixTimeSeconds()
     $g.FillRectangle($ink,147,23,2,81)
     Write-Label 'MODEL CALLS' 74 21 13
-    Write-Label $(if ($Provider -eq 'Gemini') {'TOKENS'} else {'TOOL USES'}) 222 21 13
+    Write-Label 'TOKENS' 222 21 13
     Write-Label "$calls" 74 36 31
-    $formatted = $secondaryCount.ToString('N0',[cultureinfo]::InvariantCulture)
+    $formatted = $tokens.ToString('N0',[cultureinfo]::InvariantCulture)
     $size = [math]::Min(31,[int](207/$formatted.Length))
     Write-Label $formatted 222 (36+[int]((31-$size)*0.65)) $size
     foreach ($x in 74,222) {
