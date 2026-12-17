@@ -11,7 +11,7 @@ if (!(Test-Path $keyPath)) {
     try { $file.Write($key,0,32) } finally { $file.Dispose() }
 }
 if ((Get-Item $keyPath).Length -ne 32) { throw 'Existing pairing key has an unexpected length.' }
-Copy-Item "$PSScriptRoot\windows\*.ps1" $folder
+Copy-Item "$PSScriptRoot\windows\*.ps1", "$PSScriptRoot\windows\*.cjs" $folder
 Push-Location $folder
 try { & .\make-font.ps1 } finally { Pop-Location }
 $startup = [Environment]::GetFolderPath('Startup')

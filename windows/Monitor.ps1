@@ -7,26 +7,40 @@ if (!$ownsMutex) { $mutex.Dispose(); exit }
 
 $folder = "$env:LOCALAPPDATA\EinkDisplay"
 $selectionFile = Join-Path $folder 'provider.txt'
+$savedProvider = Get-Content -LiteralPath $selectionFile -ErrorAction SilentlyContinue
+$providers = [ordered]@{
+    Codex='Codex'
+    Claude='Claude Code'
+    Gemini='Gemini CLI'
+    Antigravity='Antigravity'
+    Copilot='GitHub Copilot'
+    GitHub='GitHub CLI (API limits)'
+}
 $state = @{
-    Provider = if ((Get-Content -LiteralPath $selectionFile -ErrorAction SilentlyContinue) -eq 'Claude') {'Claude'} else {'Codex'}
+    Provider = if ($savedProvider -and $providers.Contains($savedProvider)) {$savedProvider} else {'Codex'}
     Refresh = $true
     Exit = $false
 }
-$context = @{'Codex'=@{};'Claude'=@{}}
+$context = @{}
+$items = @{}
 $menu = [Windows.Forms.ContextMenuStrip]::new()
 $null = $menu.Items.Add('Pico e-ink dashboard')
 $menu.Items[0].Enabled = $false
-$codex = $menu.Items.Add('Codex')
-$claude = $menu.Items.Add('Claude Code')
+foreach ($provider in $providers.Keys) {
+    $context[$provider] = @{}
+    $item = $menu.Items.Add($providers[$provider])
+    $item.Tag = $provider
+    $item.Add_Click({param($sender,$eventArgs) Select-Provider $sender.Tag})
+    $items[$provider] = $item
+}
 $refresh = $menu.Items.Add('Refresh now')
 $exit = $menu.Items.Add('Exit')
 $tray = [Windows.Forms.NotifyIcon]::new()
 $tray.Icon = [Drawing.SystemIcons]::Application
 $tray.ContextMenuStrip = $menu
 function Update-Tray {
-    $codex.Checked = $state.Provider -eq 'Codex'
-    $claude.Checked = $state.Provider -eq 'Claude'
-    $name = if ($claude.Checked) {'Claude Code'} else {'Codex'}
+    foreach ($key in $providers.Keys) { $items[$key].Checked = $state.Provider -eq $key }
+    $name = $providers[$state.Provider]
     $tray.Text = "Pico e-ink dashboard - $name"
 }
 function Select-Provider([string]$provider) {
@@ -36,8 +50,6 @@ function Select-Provider([string]$provider) {
     $state.Refresh = $true
     Update-Tray
 }
-$codex.Add_Click({ Select-Provider 'Codex' })
-$claude.Add_Click({ Select-Provider 'Claude' })
 $refresh.Add_Click({ $state.Refresh = $true })
 $exit.Add_Click({ $state.Exit = $true })
 Update-Tray
@@ -83,4 +95,3 @@ try {
     $mutex.ReleaseMutex()
     $mutex.Dispose()
 }
-

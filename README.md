@@ -1,6 +1,6 @@
 # Pico Ink AI Dashboard
 
-A Wi-Fi desk display for Codex and Claude Code. The Windows tray app sends allowance readings every 30 seconds. The Pico keeps time, draws the reset countdowns, and switches to a weather clock after 90 seconds without a PC update.
+A Wi-Fi desk display for Codex, Claude Code, Gemini CLI, Antigravity, GitHub CLI and GitHub Copilot. The Windows tray app sends the selected view every 30 seconds. The Pico keeps time, draws the reset countdowns, and switches to a weather clock after 90 seconds without a PC update.
 
 ![Illustration of the enclosure with the original dashboard layout](Case/Preview.png)
 
@@ -34,9 +34,13 @@ The installer keeps an existing key or creates a random 32-byte key. Use that sa
 
 ## Usage sources
 
-**Codex** uses the Windows Codex desktop installation under %LOCALAPPDATA%\OpenAI\Codex\bin and a signed-in account with five-hour and weekly limits. It reads account/rateLimits/read from the local app server.
+### Codex
 
-**Claude Code** uses the [status line](https://code.claude.com/docs/en/statusline). Merge this entry into your user settings at ~/.claude/settings.json. Replace USER with your Windows profile directory name. If you already use a status line, integrate the script into that command so both receive the JSON input.
+The updater uses the Windows Codex desktop installation under %LOCALAPPDATA%\OpenAI\Codex\bin and a signed-in account with five-hour and weekly limits. It reads account/rateLimits/read from the local app server.
+
+### Claude Code
+
+The updater uses the [status line](https://code.claude.com/docs/en/statusline). Merge this entry into your user settings at ~/.claude/settings.json. Replace USER with your Windows profile directory name. If you already use a status line, integrate the script into that command so both receive the JSON input.
 
 ~~~json
 {
@@ -49,6 +53,88 @@ The installer keeps an existing key or creates a random 32-byte key. Use that sa
 ~~~
 
 Eligible sessions report limits after the first response. A missing window shows a waiting message. The bridge stores usage percentages, reset times and a timestamp locally. Readings older than two minutes show STALE. The Claude integration was tested with sample data. Live account verification is pending.
+
+### Gemini CLI
+
+This view counts model responses with positive token totals and sums their reported tokens on this computer. The counters roll over at local midnight. A single prompt can cause several model calls. Use the CLI's /stats model command for Google's quota information.
+
+1. Install [Node.js](https://nodejs.org/) and [Gemini CLI](https://geminicli.com/). Sign in through the CLI.
+2. Run Install.ps1 as described above. Merge this entry into ~/.gemini/settings.json. Replace USER with your Windows profile folder. Append the handler if AfterModel already exists.
+3. Start a new CLI session, complete a request and select **Gemini CLI** in the tray. Allow up to 30 seconds for the next display update.
+
+~~~json
+{
+  "hooks": {
+    "AfterModel": [
+      {
+        "hooks": [
+          {
+            "name": "pico-usage",
+            "type": "command",
+            "command": "node \"C:/Users/USER/AppData/Local/EinkDisplay/GeminiStatus.cjs\"",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
+~~~
+
+[Gemini CLI hook reference](https://geminicli.com/docs/hooks/reference/)
+
+### Google Antigravity
+
+This view counts completed model invocations and tool uses locally each day. Google tracks account quotas separately. Antigravity CLI users can view those with [/usage](https://antigravity.google/docs/cli/commands/usage/).
+
+1. Install [Antigravity](https://antigravity.google/) and Node.js. Check that **node --version** works in a new terminal.
+2. After running Install.ps1, create ~/.gemini/config/hooks.json or merge the named pico-usage entry into the existing object. Replace USER with your Windows profile folder.
+3. Enable the hook in Antigravity if prompted and open a new session. Select **Antigravity** in the tray. A completed model invocation increments the first counter. Tool calls increment the second.
+
+~~~json
+{
+  "pico-usage": {
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "node \"C:/Users/USER/AppData/Local/EinkDisplay/AntigravityStatus.cjs\" model",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/USER/AppData/Local/EinkDisplay/AntigravityStatus.cjs\" tool",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
+~~~
+
+Both Google integrations count events from installation onward. Local daily CSV files in %LOCALAPPDATA%\EinkDisplay\gemini and %LOCALAPPDATA%\EinkDisplay\antigravity contain only timestamps and token counts or event types. Check today's file after a session if the display stays at zero. The hooks have been tested with sample events. Live session verification is pending.
+
+[Antigravity hook reference](https://antigravity.google/docs/hooks/)
+
+### GitHub CLI and GitHub Copilot
+
+Install [GitHub CLI](https://cli.github.com/) and run the following commands in PowerShell. Restart the tray app after installing gh so it picks up the new PATH.
+
+~~~powershell
+gh auth login --hostname github.com
+gh auth status --hostname github.com
+gh api rate_limit --jq .resources.core
+~~~
+
+- **GitHub CLI (API limits)** shows remaining REST requests and GraphQL points for the signed-in GitHub.com account. These are shared API limits. The display includes the reset countdown for each. [GitHub rate limits](https://docs.github.com/en/rest/rate-limit/rate-limit)
+- **GitHub Copilot** shows up to two metered account allowances, prioritizing premium interactions, chat and completions in that order. Labels and units depend on the plan. This integration uses the undocumented copilot_internal/user endpoint through gh and may stop working if GitHub changes it. Missing windows show as unavailable. If access fails, check the active gh account and Copilot entitlement.
+
+Only the selected GitHub view polls GitHub. The tray app uses the existing gh login. The Pico receives the rendered numbers and reset times over Wi-Fi.
 
 ## On the desk
 
