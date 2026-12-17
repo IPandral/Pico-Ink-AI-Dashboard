@@ -171,7 +171,7 @@ The [fit check](Case/Fit-check.stl) tests the shared front opening and board poc
 
 ## Licensing and credits
 
-Original software, including Python CAD scripts, is under the [MIT License](LICENSE). The enclosure designs, their geometry, STL and STEP files and render are [CC BY 4.0](Case/LICENSE.txt). Credit "Pico Ink Dashboard case by IPandral", link to [this repository](https://github.com/IPandral/pico-ink-dashboard) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and indicate changes.
+Original software, including Python CAD scripts, is under the [MIT License](LICENSE). The enclosure designs, their geometry, STL and STEP files and render are [CC BY 4.0](Case/LICENSE.txt). Credit "Pico Ink Dashboard case by IPandral", link to [this repository](https://github.com/IPandral/Pico-Ink-AI-Dashboard) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and indicate changes.
 
 [Waveshare's monochrome MicroPython driver](https://github.com/waveshareteam/Pico_ePaper_Code/blob/main/python/Pico_ePaper-2.9.py) retains its license in firmware/epd_mono.py. Weather data by [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Font bitmaps are generated locally using Windows fonts.
 
