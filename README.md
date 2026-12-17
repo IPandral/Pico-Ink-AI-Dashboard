@@ -2,9 +2,9 @@
 
 A Wi-Fi desk display for Codex, Claude Code, Gemini CLI, Antigravity, GitHub CLI and GitHub Copilot. The Windows tray app sends the selected view every 30 seconds. The Pico keeps time, draws the reset countdowns, and switches to a weather clock after 90 seconds without a PC update.
 
-![Illustration of the enclosure with the original dashboard layout](Case/Preview.png)
+[![Codex dashboard on the 25-degree stand](docs/providers/images/codex.png)](docs/providers/codex.md)
 
-[Parts and wiring](PARTS.md) | [Normal and slim cases](#enclosure) | [Normal print guide](Case/Print-guide.md) | [Slim print guide](Case-Slim/Print-guide.md)
+[Dashboard gallery](#usage-sources) | [Parts and wiring](PARTS.md) | [Normal and slim cases](#enclosure) | [Normal print guide](Case/Print-guide.md) | [Slim print guide](Case-Slim/Print-guide.md)
 
 ## Build and setup
 
@@ -34,83 +34,19 @@ The installer keeps an existing key or creates a random 32-byte key. Use that sa
 
 ## Usage sources
 
-### Codex
+Choose a dashboard to open its setup guide. The renders use sample readings. Right-click the tray icon to switch views or select **Refresh now**.
 
-The updater uses the Windows Codex desktop installation under %LOCALAPPDATA%\OpenAI\Codex\bin and a signed-in account with five-hour and weekly limits. It reads account/rateLimits/read from the local app server.
+| [Codex](docs/providers/codex.md) | [Claude Code](docs/providers/claude.md) |
+| --- | --- |
+| [![Codex](docs/providers/images/codex.png)](docs/providers/codex.md)<br>Five-hour and weekly allowance remaining, reset countdowns and recent usage. | [![Claude Code](docs/providers/images/claude.png)](docs/providers/claude.md)<br>Five-hour and weekly limits from the Claude Code status line. |
 
-### Claude Code
+| [Gemini CLI](docs/providers/gemini.md) | [Google Antigravity](docs/providers/antigravity.md) |
+| --- | --- |
+| [![Gemini CLI](docs/providers/images/gemini.png)](docs/providers/gemini.md)<br>Model calls and total tokens recorded on this PC since local midnight. | [![Google Antigravity](docs/providers/images/antigravity.png)](docs/providers/antigravity.md)<br>Five-hour and weekly limits for Gemini and Claude/GPT on one screen. |
 
-The updater uses the [status line](https://code.claude.com/docs/en/statusline). Merge this entry into your user settings at ~/.claude/settings.json. Replace USER with your Windows profile directory name. If you already use a status line, integrate the script into that command so both receive the JSON input.
-
-~~~json
-{
-  "statusLine": {
-    "type": "command",
-    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:/Users/USER/AppData/Local/EinkDisplay/ClaudeStatus.ps1\"",
-    "refreshInterval": 30
-  }
-}
-~~~
-
-Eligible sessions report limits after the first response. A missing window shows a waiting message. The bridge stores usage percentages, reset times and a timestamp locally. Readings older than two minutes show STALE. The Claude integration was tested with sample data. Live account verification is pending.
-
-### Gemini CLI
-
-This view counts model responses with positive token totals and sums their reported tokens on this computer. The counters roll over at local midnight. A single prompt can cause several model calls. Use the CLI's /stats model command for Google's quota information.
-
-1. Install [Node.js](https://nodejs.org/) and [Gemini CLI](https://geminicli.com/). Sign in through the CLI.
-2. Run Install.ps1 as described above. Merge this entry into ~/.gemini/settings.json. Replace USER with your Windows profile folder. Append the handler if AfterModel already exists.
-3. Start a new CLI session, complete a request and select **Gemini CLI** in the tray. Allow up to 30 seconds for the next display update.
-
-~~~json
-{
-  "hooks": {
-    "AfterModel": [
-      {
-        "hooks": [
-          {
-            "name": "pico-usage",
-            "type": "command",
-            "command": "node \"C:/Users/USER/AppData/Local/EinkDisplay/GeminiStatus.cjs\"",
-            "timeout": 5000
-          }
-        ]
-      }
-    ]
-  }
-}
-~~~
-
-[Gemini CLI hook reference](https://geminicli.com/docs/hooks/reference/)
-
-Gemini counts events from installation onward. Daily CSV files in %LOCALAPPDATA%\EinkDisplay\gemini contain timestamps and token totals. Check today's file after a session if the counters stay at zero. The Gemini hook was tested with sample events.
-
-### Google Antigravity
-
-Select **Antigravity** in the tray to see the percentage remaining in each quota window. The left column shows Gemini models. The right column shows Claude and GPT models. Each column has a five-hour and a weekly bar.
-
-1. Install and sign in to the [Antigravity desktop app](https://antigravity.google/). Keep it running on the same Windows PC as the tray app.
-2. Exit the tray app, run Install.ps1 and relaunch **Pico Usage**. Select **Antigravity**. Use **Refresh now** to request an immediate update.
-3. Compare the four readings with the Usage panel in Antigravity. A missing bucket shows dashes. If the app is closed or the quota service is unavailable, the dashboard displays a message.
-
-The updater reads the local desktop quota summary every 30 seconds using an undocumented interface tested on Antigravity 2.41.2. Updates to Antigravity may change this interface. The loopback request uses the active daemon's session header in memory. Only display pixels and timing data go to the Pico.
-
-If upgrading from the activity counter, remove only the pico-usage entry from ~/.gemini/config/hooks.json. The quota view uses the desktop app directly.
-
-### GitHub CLI and GitHub Copilot
-
-Install [GitHub CLI](https://cli.github.com/) and run the following commands in PowerShell. Restart the tray app after installing gh so it picks up the new PATH.
-
-~~~powershell
-gh auth login --hostname github.com
-gh auth status --hostname github.com
-gh api rate_limit --jq .resources.core
-~~~
-
-- **GitHub CLI (API limits)** shows remaining REST requests and GraphQL points for the signed-in GitHub.com account. These are shared API limits. The display includes the reset countdown for each. [GitHub rate limits](https://docs.github.com/en/rest/rate-limit/rate-limit)
-- **GitHub Copilot** shows up to two metered account allowances, prioritizing premium interactions, chat and completions in that order. Labels and units depend on the plan. This integration uses the undocumented copilot_internal/user endpoint through gh and may stop working if GitHub changes it. Missing windows show as unavailable. If access fails, check the active gh account and Copilot entitlement.
-
-Only the selected GitHub view polls GitHub. The tray app uses the existing gh login. The Pico receives the rendered numbers and reset times over Wi-Fi.
+| [GitHub CLI](docs/providers/github.md) | [GitHub Copilot](docs/providers/copilot.md) |
+| --- | --- |
+| [![GitHub CLI](docs/providers/images/github.png)](docs/providers/github.md)<br>Remaining REST requests and GraphQL points for the active GitHub account. | [![GitHub Copilot](docs/providers/images/copilot.png)](docs/providers/copilot.md)<br>Up to two metered Copilot allowances, selected from the active plan. |
 
 ## On the desk
 
@@ -138,7 +74,7 @@ Both cases fit the same 90 x 46 mm footprint on the front and have a 2 mm front 
 | Clearance at screen supports | 6 mm | 4 mm |
 | Assembly | [Print guide](Case/Print-guide.md) | [Print guide](Case-Slim/Print-guide.md) |
 | Shell | [Bezel](Case/01-Bezel.stl) + [back](Case/02-Back.stl) | [Bezel](Case-Slim/01-Slim-Bezel.stl) + [back](Case-Slim/02-Slim-Back.stl) |
-| Stand tilt from vertical | [15°](Case/03-Stand-15deg.stl) · [25°](Case/03-Stand-25deg.stl) · [35°](Case/03-Stand-35deg.stl) | [15°](Case-Slim/03-Slim-Stand-15deg.stl) · [25°](Case-Slim/03-Slim-Stand-25deg.stl) · [35°](Case-Slim/03-Slim-Stand-35deg.stl) |
+| Stand tilt from vertical | [15Â°](Case/03-Stand-15deg.stl) Â· [25Â°](Case/03-Stand-25deg.stl) Â· [35Â°](Case/03-Stand-35deg.stl) | [15Â°](Case-Slim/03-Slim-Stand-15deg.stl) Â· [25Â°](Case-Slim/03-Slim-Stand-25deg.stl) Â· [35Â°](Case-Slim/03-Slim-Stand-35deg.stl) |
 | Editable assembly | [Normal STEP](Case/Desk-display.step) | [Slim STEP](Case-Slim/Slim-display.step) |
 
 Already printed the normal stand? Place the [5 mm spacer](Case-Slim/Original-stand-spacer.stl) behind the slim case to reuse it. The dedicated slim stands accept the case directly.
