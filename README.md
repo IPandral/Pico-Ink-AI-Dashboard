@@ -4,7 +4,7 @@ A Wi-Fi desk display for Codex and Claude Code. The Windows tray app sends allow
 
 ![Illustration of the enclosure with the original dashboard layout](Case/Preview.png)
 
-[Parts and wiring](PARTS.md) | [Print guide](Case/Print-guide.md) | [Editable STEP assembly](Case/Desk-display.step)
+[Parts and wiring](PARTS.md) | [Normal and slim cases](#enclosure) | [Normal print guide](Case/Print-guide.md) | [Slim print guide](Case-Slim/Print-guide.md)
 
 ## Build and setup
 
@@ -65,7 +65,23 @@ Eligible sessions report limits after the first response. A missing window shows
 
 ## Enclosure
 
-Print the [fit check](Case/Fit-check.stl) first, then the [bezel](Case/01-Bezel.stl), [back](Case/02-Back.stl) and one stand tilted [15](Case/03-Stand-15deg.stl), [25](Case/03-Stand-25deg.stl) or [35 degrees](Case/03-Stand-35deg.stl) from vertical. The meshes passed digital checks. Physical fit still needs a test print. Source and render scripts are in Case.
+Both cases fit the same 90 x 46 mm footprint on the front and have a 2 mm front lip. Choose the depth that fits your assembled electronics. **Print the bezel and back from the same column.** The normal back leaves only 1 mm at the screen supports if fitted to the slim bezel.
+
+| | Normal | Slim |
+| --- | --- | --- |
+| Preview | ![Normal enclosure](Case/Preview.png) | ![Slim enclosure](Case-Slim/Preview.png) |
+| Complete package | [Download normal ZIP](downloads/Pico-Desk-Case-Normal.zip?raw=true) | [Download slim ZIP](downloads/Pico-Desk-Case-Slim.zip?raw=true) |
+| Overall depth | 27.2 mm | 22.2 mm |
+| Internal depth | 23 mm | 18 mm |
+| Clearance at screen supports | 6 mm | 4 mm |
+| Assembly | [Print guide](Case/Print-guide.md) | [Print guide](Case-Slim/Print-guide.md) |
+| Shell | [Bezel](Case/01-Bezel.stl) + [back](Case/02-Back.stl) | [Bezel](Case-Slim/01-Slim-Bezel.stl) + [back](Case-Slim/02-Slim-Back.stl) |
+| Stand tilt from vertical | [15°](Case/03-Stand-15deg.stl) · [25°](Case/03-Stand-25deg.stl) · [35°](Case/03-Stand-35deg.stl) | [15°](Case-Slim/03-Slim-Stand-15deg.stl) · [25°](Case-Slim/03-Slim-Stand-25deg.stl) · [35°](Case-Slim/03-Slim-Stand-35deg.stl) |
+| Editable assembly | [Normal STEP](Case/Desk-display.step) | [Slim STEP](Case-Slim/Slim-display.step) |
+
+Already printed the normal stand? Place the [5 mm spacer](Case-Slim/Original-stand-spacer.stl) behind the slim case to reuse it. The dedicated slim stands accept the case directly.
+
+The [fit check](Case/Fit-check.stl) tests the shared front opening and board pocket. Check the rear clearance separately before closing the lid. The slim version has passed digital clearance checks and still needs a physical test print.
 
 ## Licensing and credits
 

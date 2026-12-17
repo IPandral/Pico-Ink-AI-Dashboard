@@ -23,4 +23,4 @@ With power disconnected, align the Pico USB connector with the USB outline on th
 | BUSY | GP13 |
 | Power and return | VSYS and GND |
 
-See the [print guide](Case/Print-guide.md) for assembly tolerances and cable routing.
+See the [normal print guide](Case/Print-guide.md) or [slim print guide](Case-Slim/Print-guide.md) for assembly tolerances and cable routing.
