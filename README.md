@@ -74,7 +74,7 @@ Both cases fit the same 90 x 46 mm footprint on the front and have a 2 mm front 
 | Clearance at screen supports | 6 mm | 4 mm |
 | Assembly | [Print guide](Case/Print-guide.md) | [Print guide](Case-Slim/Print-guide.md) |
 | Shell | [Bezel](Case/01-Bezel.stl) + [back](Case/02-Back.stl) | [Bezel](Case-Slim/01-Slim-Bezel.stl) + [back](Case-Slim/02-Slim-Back.stl) |
-| Stand tilt from vertical | [15Â°](Case/03-Stand-15deg.stl) Â· [25Â°](Case/03-Stand-25deg.stl) Â· [35Â°](Case/03-Stand-35deg.stl) | [15Â°](Case-Slim/03-Slim-Stand-15deg.stl) Â· [25Â°](Case-Slim/03-Slim-Stand-25deg.stl) Â· [35Â°](Case-Slim/03-Slim-Stand-35deg.stl) |
+| Stand tilt from vertical | [15°](Case/03-Stand-15deg.stl) · [25°](Case/03-Stand-25deg.stl) · [35°](Case/03-Stand-35deg.stl) | [15°](Case-Slim/03-Slim-Stand-15deg.stl) · [25°](Case-Slim/03-Slim-Stand-25deg.stl) · [35°](Case-Slim/03-Slim-Stand-35deg.stl) |
 | Editable assembly | [Normal STEP](Case/Desk-display.step) | [Slim STEP](Case-Slim/Slim-display.step) |
 
 Already printed the normal stand? Place the [5 mm spacer](Case-Slim/Original-stand-spacer.stl) behind the slim case to reuse it. The dedicated slim stands accept the case directly.
