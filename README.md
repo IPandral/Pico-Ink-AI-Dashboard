@@ -8,14 +8,24 @@ A Wi-Fi desk display for Codex, Claude Code, Gemini CLI, Antigravity, GitHub CLI
 
 ## Build and setup
 
+**Fast install with AI** · [Open the AI installation guide](AI-INSTALL.md) or [download the Markdown file](https://raw.githubusercontent.com/IPandral/QuotaInk/main/AI-INSTALL.md). Attach the Markdown file to a chat. It includes the project link. For hands-on setup, extract the [repository ZIP](https://github.com/IPandral/QuotaInk/archive/refs/heads/main.zip) and open the folder in a coding assistant on your Windows PC. Paste this prompt.
+
+> Follow AI-INSTALL.md to set up QuotaInk on my Windows PC and Pico. Check what is already installed, help me choose a provider, and verify the display receives a Wi-Fi update. Pause for me to enter private settings locally and confirm before replacing anything on the Pico.
+
+An assistant with local terminal access can run the commands. In a regular chat, ask it to walk you through them. Keep passwords, pairing keys and account tokens out of chat. Only share a fresh project download.
+
+**Prefer to install it yourself?** Follow the [manual steps below](#manual-install). Both paths use the same installer and firmware.
+
+### Manual install
+
 Use Windows PowerShell 5.1, a Pico 2 WH and the black-and-white Waveshare 19408 panel. The computer and Pico need access to each other on the same trusted LAN. The Pico uses 2.4 GHz Wi-Fi. Its clock and weather use internet access.
 
-1. Download this repository and open PowerShell in its root folder. Install Python 3 and Git if needed. Run the following commands.
+1. Download this repository and open PowerShell in its root folder. Install Python 3 with the Windows launcher if needed. Git is optional when using the ZIP. Run the following commands.
 
 ~~~powershell
 py -m pip install mpremote
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1
-Copy-Item firmware\settings.example.py firmware\settings.py
+if (!(Test-Path firmware\settings.py)) { Copy-Item firmware\settings.example.py firmware\settings.py }
 ~~~
 
 2. Edit the local firmware/settings.py. Enter your Wi-Fi details, coordinates, location label, time zone and UTC offset in seconds. The example uses Perth, Western Australia. The offset is fixed, so update it for daylight saving where applicable. Set the PC to the same time zone.
