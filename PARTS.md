@@ -23,4 +23,4 @@ With power disconnected, align the Pico USB connector with the USB outline on th
 | BUSY | GP13 |
 | Power and return | VSYS and GND |
 
-See the [normal print guide](Case/Print-guide.md) or [slim print guide](Case-Slim/Print-guide.md) for assembly tolerances and cable routing.
+Choose a [case and closure](README.md#enclosure) to suit your USB plug. PETG is recommended for snap-fit tabs. See the [normal print guide](Case/Print-guide.md) or [slim print guide](Case-Slim/Print-guide.md) for assembly tolerances and cable routing.

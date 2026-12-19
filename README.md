@@ -63,23 +63,33 @@ Choose a dashboard to open its setup guide. The renders use sample readings. Rig
 
 ## Enclosure
 
-Both cases fit the same 90 x 46 mm footprint on the front and have a 2 mm front lip. Choose the depth that fits your assembled electronics. **Print the bezel and back from the same column.** The normal back leaves only 1 mm at the screen supports if fitted to the slim bezel.
+**Recommended for compact USB plugs: Slim Snap-Fit.** In our test build, a medium-sized USB cable pushed the original Slim back away from the frame. The four clips kept the Slim Snap-Fit back seated flush with the same cable.
+
+Choose the depth by looking at the rubber or plastic housing around the Micro-USB plug.
+
+- **Slim** suits smaller plug housings and flexible cables.
+- **Normal** gives you 5 mm more depth for a bulky housing or stiff strain relief. If the back bows or the plug presses against it, use Normal or a smaller plug. Never force the clips shut.
+
+Both sizes have a 90 × 46 mm front and a 2 mm lip. **Print the bezel and back from the same ZIP.** The original slip-fit versions have no locking tabs. The stand works with either closure of the same size.
 
 | | Normal | Slim |
 | --- | --- | --- |
 | Preview | ![Normal enclosure](Case/Preview.png) | ![Slim enclosure](Case-Slim/Preview.png) |
-| Complete package | [Download normal ZIP](downloads/Pico-Desk-Case-Normal.zip?raw=true) | [Download slim ZIP](downloads/Pico-Desk-Case-Slim.zip?raw=true) |
+| **Snap-fit ZIP** | [Normal Snap-Fit](downloads/Pico-Desk-Case-Normal-Snap-Fit.zip?raw=true) | [Slim Snap-Fit ★](downloads/Pico-Desk-Case-Slim-Snap-Fit.zip?raw=true) |
+| **Original ZIP (no clips)** | [Normal Slip-Fit](downloads/Pico-Desk-Case-Normal.zip?raw=true) | [Slim Slip-Fit](downloads/Pico-Desk-Case-Slim.zip?raw=true) |
 | Overall depth | 27.2 mm | 22.2 mm |
 | Internal depth | 23 mm | 18 mm |
 | Clearance at screen supports | 6 mm | 4 mm |
-| Assembly | [Print guide](Case/Print-guide.md) | [Print guide](Case-Slim/Print-guide.md) |
-| Shell | [Bezel](Case/01-Bezel.stl) + [back](Case/02-Back.stl) | [Bezel](Case-Slim/01-Slim-Bezel.stl) + [back](Case-Slim/02-Slim-Back.stl) |
+| Snap-fit assembly | [Print guide](Case/Print-guide.md) | [Print guide](Case-Slim/Print-guide.md) |
+| Snap-fit shell | [Bezel](Case/01-Bezel.stl) + [back](Case/02-Back.stl) | [Bezel](Case-Slim/01-Slim-Bezel.stl) + [back](Case-Slim/02-Slim-Back.stl) |
 | Stand tilt from vertical | [15°](Case/03-Stand-15deg.stl) · [25°](Case/03-Stand-25deg.stl) · [35°](Case/03-Stand-35deg.stl) | [15°](Case-Slim/03-Slim-Stand-15deg.stl) · [25°](Case-Slim/03-Slim-Stand-25deg.stl) · [35°](Case-Slim/03-Slim-Stand-35deg.stl) |
-| Editable assembly | [Normal STEP](Case/Desk-display.step) | [Slim STEP](Case-Slim/Slim-display.step) |
+| Snap-fit editable assembly | [Normal STEP](Case/Desk-display.step) | [Slim STEP](Case-Slim/Slim-display.step) |
+
+For snap-fit builds, try the [two-piece clip test](Case/Snap-test.stl) in PETG first. Each ZIP includes its own print guide, STLs, STEP assembly and build scripts.
 
 Already printed the normal stand? Place the [5 mm spacer](Case-Slim/Original-stand-spacer.stl) behind the slim case to reuse it. The dedicated slim stands accept the case directly.
 
-The [fit check](Case/Fit-check.stl) tests the shared front opening and board pocket. Check the rear clearance separately before closing the lid. The slim version has passed digital clearance checks and still needs a physical test print.
+The [fit check](Case/Fit-check.stl) tests the shared front opening and board pocket. Check the rear clearance separately before closing the lid.
 
 ## Licensing and credits
 

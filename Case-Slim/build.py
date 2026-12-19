@@ -30,6 +30,11 @@ for side in (-1,1):
     tool=block(44*side,0,5.4,10,19,DEPTH)
     tool=tool.edges('|X and <Z').fillet(2)
     body=body.cut(tool)
+# Four release windows through the long walls. Bridge spans 7 mm.
+for x in (-9,9):
+    for side in (-1,1):
+        slot=block(x,side*21,DEPTH-13.6,7,6,3.2).edges('|Y').fillet(.4)
+        body=body.cut(slot)
 save(body,'01-Slim-Bezel')
 
 lid=rounded(W,H,CAP,4,DEPTH).edges('>Z').fillet(.85)
@@ -45,6 +50,26 @@ for s in (-1,1):
         lid=lid.union(block(x,16.8*s,FACE+BOARD_GAP,12,2.6,DEPTH-FACE-BOARD_GAP+.2).edges('|Z').fillet(.65))
 for x in range(-24,25,6):
     lid=lid.cut(rounded(2.6,16,5,1.29,DEPTH-1).translate((x,1,0)))
+# PETG cantilevers. Coordinates are outward from centre and down from lid.
+# A shallow release shoulder catches 0.55 mm of wall after the ramp clears.
+profile=[(17.2,-.1),(19.25,-.1),(19.25,10.6),(20.15,10.95),
+         (20.15,11.35),(19.25,13),(18.05,13),(18.05,.75)]
+for x in (-9,9):
+    arm=cq.Workplane('YZ',origin=(x-3,0,DEPTH)).polyline(
+        [(y,-d) for y,d in profile]).close().extrude(6)
+    arm=arm.edges(cq.selectors.NearestToPointSelector((x,18.05,DEPTH-.75))).fillet(1.2)
+    lid=lid.union(arm).union(arm.mirror('XZ'))
+# Single snap test, same dimensions for both cases. Print the two pieces apart.
+section=block(9,19,DEPTH-14.8,10,8.4,18)
+wall=body.intersect(section).translate((-9,-21.3,14.8-DEPTH))
+tab=lid.intersect(section).rotate((0,0,0),(1,0,0),180).translate((-9,19,T))
+for part in (wall,tab):
+    assert part.val().isValid()
+exporters.export(wall.union(tab.translate((0,11,0))),'Snap-test.stl')
+coupon=trimesh.load('Snap-test.stl')
+assert coupon.is_volume and len(coupon.split())==2
+# A fully depressed hook must clear the inner wall and the centre stack.
+assert 20.15-.75 < IH/2 and 18.05-.75 > 11
 save(lid.rotate((0,0,0),(1,0,0),180).translate((0,0,T)),'02-Slim-Back')
 def stand(angle):
     c=math.cos(math.radians(angle)); s=math.sin(math.radians(angle))
