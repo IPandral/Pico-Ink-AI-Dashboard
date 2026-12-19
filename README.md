@@ -36,17 +36,50 @@ The installer keeps an existing key or creates a random 32-byte key. Use that sa
 
 Choose a dashboard to open its setup guide. The renders use sample readings. Right-click the tray icon to switch views or select **Refresh now**.
 
-| [Codex](docs/providers/codex.md) | [Claude Code](docs/providers/claude.md) |
-| --- | --- |
-| [![Codex](docs/providers/images/codex.png)](docs/providers/codex.md)<br>Five-hour and weekly allowance remaining, reset countdowns and recent usage. | [![Claude Code](docs/providers/images/claude.png)](docs/providers/claude.md)<br>Five-hour and weekly limits from the Claude Code status line. |
-
-| [Gemini CLI](docs/providers/gemini.md) | [Google Antigravity](docs/providers/antigravity.md) |
-| --- | --- |
-| [![Gemini CLI](docs/providers/images/gemini.png)](docs/providers/gemini.md)<br>Model calls and total tokens recorded on this PC since local midnight. | [![Google Antigravity](docs/providers/images/antigravity.png)](docs/providers/antigravity.md)<br>Five-hour and weekly limits for Gemini and Claude/GPT on one screen. |
-
-| [GitHub CLI](docs/providers/github.md) | [GitHub Copilot](docs/providers/copilot.md) |
-| --- | --- |
-| [![GitHub CLI](docs/providers/images/github.png)](docs/providers/github.md)<br>Remaining REST requests and GraphQL points for the active GitHub account. | [![GitHub Copilot](docs/providers/images/copilot.png)](docs/providers/copilot.md)<br>Up to two metered Copilot allowances, selected from the active plan. |
+<table>
+  <tr>
+    <th width="50%" align="center"><a href="docs/providers/codex.md">Codex</a></th>
+    <th width="50%" align="center"><a href="docs/providers/claude.md">Claude Code</a></th>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/providers/codex.md"><img src="docs/providers/images/codex.png" width="100%" alt="Codex dashboard"></a><br>
+      Five-hour and weekly allowance remaining, reset countdowns and recent usage.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/providers/claude.md"><img src="docs/providers/images/claude.png" width="100%" alt="Claude Code dashboard"></a><br>
+      Five-hour and weekly limits from the Claude Code status line.
+    </td>
+  </tr>
+  <tr>
+    <th width="50%" align="center"><a href="docs/providers/gemini.md">Gemini CLI</a></th>
+    <th width="50%" align="center"><a href="docs/providers/antigravity.md">Google Antigravity</a></th>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/providers/gemini.md"><img src="docs/providers/images/gemini.png" width="100%" alt="Gemini CLI dashboard"></a><br>
+      Model calls and total tokens recorded on this PC since local midnight.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/providers/antigravity.md"><img src="docs/providers/images/antigravity.png" width="100%" alt="Google Antigravity dashboard"></a><br>
+      Five-hour and weekly limits for Gemini and Claude/GPT on one screen.
+    </td>
+  </tr>
+  <tr>
+    <th width="50%" align="center"><a href="docs/providers/github.md">GitHub CLI</a></th>
+    <th width="50%" align="center"><a href="docs/providers/copilot.md">GitHub Copilot</a></th>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/providers/github.md"><img src="docs/providers/images/github.png" width="100%" alt="GitHub CLI dashboard"></a><br>
+      Remaining REST requests and GraphQL points for the active GitHub account.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/providers/copilot.md"><img src="docs/providers/images/copilot.png" width="100%" alt="GitHub Copilot dashboard"></a><br>
+      Up to two metered Copilot allowances, selected from the active plan.
+    </td>
+  </tr>
+</table>
 
 ## On the desk
 
