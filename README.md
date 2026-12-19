@@ -8,11 +8,19 @@ A Wi-Fi desk display for Codex, Claude Code, Gemini CLI, Antigravity, GitHub CLI
 
 ## Build and setup
 
-**Fast install with AI** · [Open the AI installation guide](AI-INSTALL.md) or [download the Markdown file](https://raw.githubusercontent.com/IPandral/QuotaInk/main/AI-INSTALL.md). Attach the Markdown file to a chat. It includes the project link. For hands-on setup, extract the [repository ZIP](https://github.com/IPandral/QuotaInk/archive/refs/heads/main.zip) and open the folder in a coding assistant on your Windows PC. Paste this prompt.
+**Fast install with AI**
 
-> Follow AI-INSTALL.md to set up QuotaInk on my Windows PC and Pico. Check what is already installed, help me choose a provider, and verify the display receives a Wi-Fi update. Pause for me to enter private settings locally and confirm before replacing anything on the Pico.
+Copy this prompt into an AI assistant with web access. It can fetch the guide directly from GitHub.
 
-An assistant with local terminal access can run the commands. In a regular chat, ask it to walk you through them. Keep passwords, pairing keys and account tokens out of chat. Only share a fresh project download.
+```text
+Follow AI-INSTALL.md to set up QuotaInk on my Windows PC and Pico. Check what is already installed, help me choose a provider, and verify the display receives a Wi-Fi update. Pause for me to enter private settings locally and confirm before replacing anything on the Pico.
+
+AI-INSTALL.md can be found at https://github.com/IPandral/QuotaInk/blob/main/AI-INSTALL.md
+```
+
+If your assistant can't open GitHub links, [download the guide](https://raw.githubusercontent.com/IPandral/QuotaInk/main/AI-INSTALL.md) and attach it to the chat.
+
+An assistant with local terminal access can run the commands. In a regular chat, ask it to walk you through them. Keep passwords, pairing keys and account tokens out of chat.
 
 **Prefer to install it yourself?** Follow the [manual steps below](#manual-install). Both paths use the same installer and firmware.
 
